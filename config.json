@@ -1,0 +1,5 @@
+{
+    "base_url": "https://helloee.free.beeceptor.com",
+    "create_ticket_endpoint": "/m42Services/api/ticket/create?activitytype=0",
+    "response_header_field": "RawToken"
+}
