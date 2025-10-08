@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   matrix42-proxy:
     image: python:3.11-slim
