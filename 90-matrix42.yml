@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+  matrix42-proxy:
+    image: python:3.11-slim
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir Flask Flask-BasicAuth requests &&
+             flask run --host=0.0.0.0 --port=5000"
+    volumes:
+      - /etc/cyberwatch/matrix42/micro_proxy.py:/app/micro_proxy.py
+      - /etc/cyberwatch/matrix42/config.json:/app/config.json
+    environment:
+      FLASK_APP: micro_proxy.py
+      FLASK_RUN_HOST: 0.0.0.0
+      FLASK_RUN_PORT: 5000
+      FLASK_ENV: development
+      FLASK_DEBUG: "1"
+    secrets:
+      - matrix42_crendentials
+
+secrets:
+  matrix42_crendentials:
+    file: /etc/cyberwatch/matrix42/secrets.json
