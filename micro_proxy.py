@@ -26,7 +26,7 @@ API_TOKEN = secrets.get('api_token')
 @basic_auth.required
 def create_ticket():
     """Créer un ticket dans Matrix42."""
-    data = request.get_json()
+    data = request.data
 
     # Étape 1 : Obtenir l'Access Token
     headers = {
@@ -61,7 +61,7 @@ def create_ticket():
         create_response = requests.post(
             f'{BASE_URL}{CREATE_TICKET_ENDPOINT}',
             headers=headers_with_token,
-            json=data
+            data=data
         )
     except Exception as e:    
         return jsonify(success=False, error="Error while sending the ticket : "+str(e)), 500
